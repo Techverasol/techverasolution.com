@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Techvera Solutions - Where Technology Meets Trust</title>
-<link rel="icon" type="image/jpeg" href="assets/logo_transparent.png">
+<link rel="icon" type="image/jpeg" href="logo_transparent.png">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -1176,6 +1176,268 @@ footer {
   50% { transform: scale(1.5); opacity: 0; }
 }
 
+/* ─── COLLABORATION PARTNER ─── */
+.collab {
+  background: var(--off-white);
+  padding: 90px 0;
+  position: relative;
+  overflow: hidden;
+}
+.collab-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://www.lehrafuel.com/assets/images/gallery/2.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.06;
+  z-index: 0;
+}
+.collab-inner { max-width: 1240px; margin: auto; padding: 0 24px; position: relative; z-index: 1; }
+.collab-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 50px;
+}
+.collab-images {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+.collab-img-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(13,31,60,0.18);
+  position: relative;
+  border: 3px solid var(--gold);
+}
+.collab-img-wrap img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.collab-img-wrap:hover img { transform: scale(1.04); }
+.collab-img-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(13,31,60,0.85) 0%, transparent 100%);
+  padding: 18px 12px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+}
+.collab-img-connector {
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 0 auto;
+}
+.collab-card {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--light-gray);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(13,31,60,0.07);
+  transition: box-shadow 0.3s;
+}
+.collab-card:hover { box-shadow: 0 16px 60px rgba(13,31,60,0.13); }
+.collab-card-header {
+  background: var(--navy);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.collab-card-header::after {
+  content: '';
+  position: absolute;
+  right: -30px; top: -30px;
+  width: 120px; height: 120px;
+  background: rgba(245,184,0,0.08);
+  border-radius: 50%;
+}
+.collab-logo-wrap {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.collab-logo-wrap img { height: 36px; width: auto; object-fit: contain; display: block; }
+.collab-logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+.collab-logo-text small {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+}
+.collab-badge {
+  margin-left: auto;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  position: relative; z-index: 1;
+  white-space: nowrap;
+}
+.collab-card-img {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+}
+.collab-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.collab-card:hover .collab-card-img img { transform: scale(1.04); }
+.collab-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,31,60,0.72) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px 18px;
+}
+.collab-card-img-overlay span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.collab-card-body { padding: 28px 32px; }
+.collab-card-body p {
+  font-size: 0.88rem;
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.collab-products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.collab-product-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: rgba(245,184,0,0.08);
+  border: 1px solid rgba(245,184,0,0.25);
+  border-radius: 6px;
+  padding: 7px 12px;
+}
+.collab-product-item::before {
+  content: '⚙';
+  font-size: 0.8rem;
+  color: var(--gold-dark);
+}
+.collab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 11px 22px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.collab-link:hover { background: var(--navy-mid); }
+.collab-link svg { width: 14px; height: 14px; fill: var(--gold); flex-shrink: 0; }
+
+.collab-info { padding-left: 10px; }
+.collab-info p {
+  color: var(--gray);
+  font-size: 0.97rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+.collab-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.collab-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.collab-highlight-icon {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.collab-highlight-icon svg { width: 18px; height: 18px; fill: var(--navy); }
+.collab-highlight h4 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+.collab-highlight p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; margin: 0; }
+.collab-since {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 14px 22px;
+}
+.collab-since-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+.collab-since-txt { font-size: 0.75rem; color: rgba(255,255,255,0.7); font-weight: 600; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.5px; }
+
 /* ═══════════════════════════════════════════
    RESPONSIVE DESIGN (MOBILE & TABLET FIXES)
 ═══════════════════════════════════════════ */
@@ -1187,6 +1449,7 @@ footer {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .collab-grid { gap: 24px; grid-template-columns: 1fr 200px 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -1252,9 +1515,11 @@ footer {
   }
 
   /* Grid Reductions */
-  .hero-inner, .about-grid, .why-grid, .contact-grid, .footer-inner {
+  .hero-inner, .about-grid, .why-grid, .contact-grid, .footer-inner, .collab-grid {
     grid-template-columns: 1fr;
   }
+  .collab-images { flex-direction: row; }
+  .collab-img-connector { width: 20px; height: 2px; background: linear-gradient(to right, var(--gold), transparent); margin: auto 0; }
   .stats-inner { grid-template-columns: repeat(2, 1fr); }
   .hero-accent { display: none; }
 
@@ -1326,7 +1591,6 @@ footer {
       <a href="tel:+917065200225">+91-7065200225</a>
       <a href="tel:+918595485952">+91-8595485952</a>
       <a href="http://www.techverasolutions.com">www.techverasolutions.com</a>
-      <a href="https://www.linkedin.com/in/techvera-solutions/">Our Linkedin</a>
     </div>
   </div>
 </div>
@@ -1348,6 +1612,8 @@ footer {
       <li><a href="#services">Services</a></li>
       <li><a href="#products">Products</a></li>
       <li><a href="#partners">Partners</a></li>
+      <li><a href="biomass.html">Biomass</a></li>
+      <li><a href="#collaboration">Collaboration</a></li>
       <li><a href="#contact" class="nav-cta">Enquire Now</a></li>
     </ul>
   </div>
@@ -1721,6 +1987,108 @@ footer {
   </div>
 </section>
 
+<!-- ═══ COLLABORATION PARTNER SECTION ═══ -->
+<section class="collab" id="collaboration">
+  <div class="collab-bg"></div>
+  <div class="collab-inner">
+    <div class="section-label">Strategic Collaboration</div>
+    <h2 class="section-title">Our <span>Technology Partner</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">We collaborate with industry leaders to extend our solutions — bringing you access to specialised machinery and green-energy technology through trusted partnerships.</p>
+
+    <div class="collab-grid">
+
+      <!-- Partner Card -->
+      <div class="collab-card">
+        <div class="collab-card-header">
+          <div class="collab-logo-wrap">
+            <img src="https://www.lehrafuel.com/assets/images/logo/logo-lehra.jpeg" alt="Lehra Fuel Tech Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="collab-logo-text">
+            Lehra Fuel Tech
+            <small>Pvt. Ltd.</small>
+          </div>
+          <div class="collab-badge">Collab Partner</div>
+        </div>
+        <div class="collab-card-body">
+          <p>Lehra Fuel Tech Pvt. Ltd. is a leading biomass briquetting machine manufacturer based in Ludhiana, India — with 30+ years of experience converting agricultural waste into sustainable, eco-friendly fuel. Their machinery is trusted by clients including Dabur, Aditya Birla Group, and CSIR.</p>
+          <div class="collab-products">
+            <div class="collab-product-item">Briquetting Press</div>
+            <div class="collab-product-item">Pellet Mill</div>
+            <div class="collab-product-item">Hammer Mill Grinder</div>
+            <div class="collab-product-item">Flash &amp; Rotary Dryer</div>
+            <div class="collab-product-item">Dual Shaft Shredder</div>
+            <div class="collab-product-item">Dust Collector</div>
+            <div class="collab-product-item">Stone Separator</div>
+            <div class="collab-product-item">Conveyor Systems</div>
+          </div>
+          <a href="https://www.lehrafuel.com" target="_blank" rel="noopener noreferrer" class="collab-link">
+            <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+            Visit Lehra Fuel Tech
+          </a>
+        </div>
+      </div>
+
+      <!-- ── Centre Image Column ── -->
+      <div class="collab-images">
+        <div class="collab-img-wrap">
+          <img src="https://www.lehrafuel.com/assets/images/gallery/1.webp" alt="Lehra Fuel Tech Machinery" loading="lazy">
+          <div class="collab-img-caption">Briquetting Machinery</div>
+        </div>
+        <div class="collab-img-connector"></div>
+        <div class="collab-img-wrap">
+          <img src="https://www.lehrafuel.com/assets/images/gallery/3.webp" alt="Lehra Fuel Tech Plant" loading="lazy">
+          <div class="collab-img-caption">Manufacturing Plant</div>
+        </div>
+      </div>
+
+      <!-- What this means for you -->
+      <div class="collab-info">
+        <div class="section-label">What this means for you</div>
+        <h3 class="section-title" style="font-size:1.8rem;">Green Energy Meets<br><span>Industrial Excellence</span></h3>
+        <div class="divider"></div>
+        <p>Through our collaboration with Lehra Fuel Tech, Techvera Solutions clients gain access to a complete range of biomass processing machinery — complementing our electrical, automation, and energy solutions to deliver end-to-end green industrial setups.</p>
+
+        <div class="collab-highlights">
+          <div class="collab-highlight">
+            <div class="collab-highlight-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <h4>30+ Years of Expertise</h4>
+              <p>Lehra Fuel Tech has been manufacturing biomass machinery since 1995, serving hundreds of industries across India and overseas.</p>
+            </div>
+          </div>
+          <div class="collab-highlight">
+            <div class="collab-highlight-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>Certified &amp; Globally Trusted</h4>
+              <p>D-U-N-S® registered with clients including Dabur, Aditya Birla Group, and CSIR. Export destinations span 20+ countries.</p>
+            </div>
+          </div>
+          <div class="collab-highlight">
+            <div class="collab-highlight-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h4>One-Stop Industrial Partner</h4>
+              <p>Combine Techvera's electrical &amp; automation expertise with Lehra's biomass machinery for complete industrial energy solutions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="collab-since">
+          <div class="collab-since-num">1995</div>
+          <div class="collab-since-txt">Lehra Fuel Tech<br>Founded &amp; Operating</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <section class="section why">
   <div class="section-inner">
     <div class="why-grid">
@@ -1965,7 +2333,7 @@ footer {
       <p>"Where Technology Meets Trust." — Techvera Solutions Private Limited is a reliable service and solution provider across industries, serving Pan India with quality, efficiency, and customer satisfaction.</p>
       <div class="footer-social">
         <a href="#" class="social-btn"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-        <a href="https://www.linkedin.com/in/techvera-solutions/" class="social-btn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" class="social-btn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
         <a href="#" class="social-btn"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.53C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg></a>
       </div>
     </div>
