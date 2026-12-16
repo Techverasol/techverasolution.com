@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Techvera Solutions - Where Technology Meets Trust</title>
-<link rel="icon" type="image/jpeg" href="logo_transparent.png">
+<link rel="icon" type="image/png" href="assets/logo_transparent.png">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -57,6 +57,10 @@ nav {
   top: 0;
   z-index: 999;
   box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+nav.scrolled {
+  box-shadow: 0 6px 28px rgba(13,31,60,0.16);
 }
 .nav-inner {
   max-width: 1240px;
@@ -223,10 +227,10 @@ nav {
   font-size: 0.9rem;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  transition: all 0.2s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   display: inline-block;
 }
-.btn-primary:hover { background: var(--white); }
+.btn-primary:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
 .btn-outline {
   border: 2px solid rgba(255,255,255,0.4);
   color: var(--white);
@@ -237,10 +241,10 @@ nav {
   font-size: 0.9rem;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  transition: all 0.2s;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
   display: inline-block;
 }
-.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); background: rgba(243,201,75,0.08); }
 .hero-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -257,8 +261,8 @@ nav {
 }
 .hero-card:hover {
   border-color: var(--gold);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.35);
 }
 .hero-card-icon {
   width: 40px; height: 40px;
@@ -266,7 +270,9 @@ nav {
   border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 12px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.hero-card:hover .hero-card-icon { transform: scale(1.1) rotate(-4deg); }
 .hero-card-icon svg { width: 22px; height: 22px; fill: var(--navy); }
 .hero-card h3 {
   font-family: 'Rajdhani', sans-serif;
@@ -379,6 +385,7 @@ nav {
   padding: 20px 24px;
   text-align: center;
   box-shadow: 0 8px 30px rgba(245,184,0,0.35);
+  animation: floatBadge 4s ease-in-out infinite;
 }
 .about-badge .num {
   font-family: 'Barlow Condensed', sans-serif;
@@ -470,8 +477,8 @@ nav {
   position: relative;
 }
 .service-card:hover {
-  box-shadow: 0 12px 40px rgba(13,31,60,0.12);
-  transform: translateY(-4px);
+  box-shadow: 0 16px 44px rgba(13,31,60,0.14);
+  transform: translateY(-6px);
   border-color: var(--gold);
 }
 .service-card-top {
@@ -481,6 +488,7 @@ nav {
   overflow: hidden;
   background-size: cover;
   background-position: center;
+  transition: transform 0.45s ease;
 }
 .service-card-top::after {
   content: '';
@@ -508,7 +516,9 @@ nav {
   margin-bottom: 14px;
   position: relative;
   z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.service-card:hover .service-icon { transform: scale(1.1) rotate(-4deg); }
 .service-icon svg { width: 26px; height: 26px; fill: var(--navy); }
 .service-card-top h3 {
   font-family: 'Rajdhani', sans-serif;
@@ -543,7 +553,9 @@ nav {
   padding: 4px 10px;
   border-radius: 20px;
   letter-spacing: 0.3px;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
+.service-card:hover .service-tag { background: rgba(245,184,0,0.18); }
 
 /* ─── PARTNERS ─── */
 .partners { background: var(--navy); padding: 60px 0; }
@@ -576,7 +588,7 @@ nav {
   transition: all 0.3s;
 }
 .partner-logo:last-child { border-right: none; }
-.partner-logo:hover { background: rgba(245,184,0,0.08); }
+.partner-logo:hover { background: rgba(245,184,0,0.08); transform: translateY(-3px); }
 .partner-img {
   height: 40px;
   width: auto;
@@ -628,7 +640,8 @@ nav {
 }
 .why-item:hover {
   border-left-color: var(--gold);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+  transform: translateX(6px);
 }
 .why-item-num {
   font-family: 'Barlow Condensed', sans-serif;
@@ -662,6 +675,7 @@ nav {
   width: 250px; height: 250px;
   background: rgba(245,184,0,0.07);
   border-radius: 50%;
+  animation: ambientDrift 8s ease-in-out infinite;
 }
 .why-visual::after {
   content: '';
@@ -670,6 +684,7 @@ nav {
   width: 180px; height: 180px;
   background: rgba(245,184,0,0.05);
   border-radius: 50%;
+  animation: ambientDrift 10s ease-in-out infinite reverse;
 }
 .why-visual-title {
   font-family: 'Barlow Condensed', sans-serif;
@@ -696,6 +711,12 @@ nav {
   border-radius: 8px;
   padding: 16px 14px;
   text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.cert-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.11);
 }
 .cert-item h5 {
   font-family: 'Rajdhani', sans-serif;
@@ -712,6 +733,15 @@ nav {
   text-align: center;
   margin-top: 16px;
   position: relative; z-index: 1;
+  overflow: hidden;
+}
+.iso-badge::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: shimmerSweep 4.5s ease-in-out infinite;
 }
 .iso-badge span {
   font-family: 'Barlow Condensed', sans-serif;
@@ -770,10 +800,10 @@ nav {
   font-size: 0.9rem;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  transition: all 0.2s;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
   display: inline-block;
 }
-.btn-navy:hover { background: var(--navy-mid); }
+.btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13,31,60,0.25); }
 .cta-phone {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 1.3rem;
@@ -842,6 +872,12 @@ nav {
   font-weight: 600;
   padding: 5px 12px;
   border-radius: 20px;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.location-tag:hover {
+  transform: translateY(-2px);
+  background: var(--gold);
+  color: var(--navy);
 }
 .contact-form {
   background: var(--navy);
@@ -883,6 +919,7 @@ nav {
 .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
   border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(243,201,75,0.16);
 }
 .form-group select { color: rgba(255,255,255,0.6); }
 .form-group select option { background: var(--navy); color: var(--white); }
@@ -900,10 +937,10 @@ nav {
   letter-spacing: 1px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
   margin-top: 4px;
 }
-.btn-submit:hover { background: var(--gold-light); }
+.btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(243,201,75,0.28); }
 .success-message {
   display: none;
   padding: 20px;
@@ -994,12 +1031,74 @@ footer {
 .footer-bottom a { color: var(--gold); text-decoration: none; }
 
 /* ─── ANIMATIONS ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.hero-inner > * { animation: fadeUp 0.7s ease both; }
-.hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes shimmerSweep {
+  0% { left: -120%; }
+  45%, 100% { left: 160%; }
+}
+@keyframes ambientDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-12px, 10px) scale(1.06); }
+}
+@keyframes slideProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Scroll-reveal utility classes (progressive enhancement) */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal { transform: translateY(28px); }
+.reveal-left { transform: translateX(-32px); }
+.reveal-right { transform: translateX(32px); }
+.reveal-scale { transform: scale(0.94); }
+.reveal.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.divider.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+.divider.reveal-line.is-visible {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale,
+  .divider.reveal-line {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .about-badge, .iso-badge::after, .why-visual::before, .why-visual::after,
+  .whatsapp-pulse::after, .slideshow-progress {
+    animation: none !important;
+  }
+}
 
 /* ─── LOGO IMAGE ─── */
 .logo-img-footer {
@@ -1057,6 +1156,9 @@ footer {
   padding: 4px 12px;
   border-radius: 2px;
   margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease 0.12s, transform 0.6s ease 0.12s;
 }
 .slide-content h2 {
   font-family: 'Barlow Condensed', sans-serif;
@@ -1066,6 +1168,9 @@ footer {
   line-height: 1.1;
   margin-bottom: 14px;
   color: var(--white);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease 0.24s, transform 0.65s ease 0.24s;
 }
 .slide-content h2 span { color: var(--gold); }
 .slide-content p {
@@ -1074,6 +1179,9 @@ footer {
   max-width: 520px;
   line-height: 1.7;
   margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease 0.36s, transform 0.65s ease 0.36s;
 }
 .slide-btn {
   display: inline-block;
@@ -1086,9 +1194,29 @@ footer {
   text-decoration: none;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  transition: background 0.2s;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease 0.48s, transform 0.65s ease 0.48s, background 0.2s ease, box-shadow 0.2s ease;
 }
-.slide-btn:hover { background: var(--white); }
+.slide.active .slide-tag,
+.slide.active .slide-content h2,
+.slide.active .slide-content p,
+.slide.active .slide-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+.slide-btn:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+.slideshow-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--gold);
+  transform-origin: left;
+  z-index: 10;
+  animation: slideProgress 5s linear forwards;
+}
 .slide-dots {
   position: absolute;
   bottom: 22px;
@@ -1375,9 +1503,9 @@ footer {
   text-decoration: none;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.collab-link:hover { background: var(--navy-mid); }
+.collab-link:hover { background: var(--navy-mid); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(13,31,60,0.2); }
 .collab-link svg { width: 14px; height: 14px; fill: var(--gold); flex-shrink: 0; }
 
 .collab-info { padding-left: 10px; }
@@ -1402,6 +1530,11 @@ footer {
   padding: 16px 18px;
   border-left: 4px solid var(--gold);
   box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.collab-highlight:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 20px rgba(13,31,60,0.1);
 }
 .collab-highlight-icon {
   width: 36px; height: 36px;
@@ -1644,7 +1777,7 @@ footer {
   </div>
 
   <div class="slide" id="slide-3">
-    <div class="slide-bg" style="background-image:url('assets/Slideshow/Heavy2.webp  '); background-color:#0d2540;"></div>
+    <div class="slide-bg" style="background-image:url('assets/Slideshow/Heavy2.webp'); background-color:#0d2540;"></div>
     <div class="slide-overlay"></div>
     <div class="slide-content">
       <div class="slide-tag">EOT & Garder Cranes</div>
@@ -1674,6 +1807,7 @@ footer {
     <button class="slide-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
     <button class="slide-dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
   </div>
+  <div class="slideshow-progress" id="slideshow-progress"></div>
 </section>
 
 <section class="hero">
@@ -1856,7 +1990,7 @@ footer {
       </div>
 
       <div class="service-card">
-        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets//Solutions/Solar_Energy_Solutions.webp');">
+        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Solar_Energy_Solutions.webp');">
           <div class="service-num">03</div>
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
@@ -1944,7 +2078,7 @@ footer {
     <h2>Technology <span>Partners</span></h2>
     <div class="partners-logos">
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/Vikram.png" alt="ABB" class="partner-img">
+        <img src="assets/Partner_Logo/Vikram.png" alt="Vikram Solar" class="partner-img">
         <span>Vikram Solar</span>
         <small>Partner</small>
       </div>
@@ -2443,7 +2577,16 @@ form.addEventListener("submit", async function (e) {
 let currentSlide = 0;
 const slides = document.querySelectorAll('.slide');
 const dots = document.querySelectorAll('.slide-dot');
+const slideshowEl = document.getElementById('slideshow');
+const progressBar = document.getElementById('slideshow-progress');
 let autoSlideTimer;
+
+function restartProgress() {
+  if (!progressBar) return;
+  progressBar.style.animation = 'none';
+  void progressBar.offsetWidth;
+  progressBar.style.animation = 'slideProgress 5s linear forwards';
+}
 
 function showSlide(index) {
   slides.forEach(s => s.classList.remove('active'));
@@ -2451,6 +2594,7 @@ function showSlide(index) {
   currentSlide = (index + slides.length) % slides.length;
   slides[currentSlide].classList.add('active');
   dots[currentSlide].classList.add('active');
+  restartProgress();
 }
 
 function changeSlide(dir) {
@@ -2471,11 +2615,181 @@ function resetTimer() {
 // Auto-advance every 5 seconds
 autoSlideTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
 
+// Touch swipe support for mobile slideshow
+let touchStartX = 0;
+if (slideshowEl) {
+  slideshowEl.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  slideshowEl.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 45) {
+      changeSlide(diff < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+}
+
 // Keyboard navigation
 document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') changeSlide(-1);
   if (e.key === 'ArrowRight') changeSlide(1);
 });
+
+// ─── NAVBAR SCROLL SHADOW ───────────────────────────
+const navbar = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// ─── SCROLL REVEAL & COUNTER ANIMATIONS ─────────────
+(function initAnimations() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const revealTargets = [];
+  const addReveal = (selector, cls, staggerStep = 0) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      if (staggerStep > 0) {
+        el.style.setProperty('--reveal-delay', `${(idx % 6) * staggerStep}ms`);
+      }
+      el.classList.add(cls);
+      revealTargets.push(el);
+    });
+  };
+
+  // Assign smooth reveal directions matching the existing layout
+  addReveal('.hero-inner > div:first-child', 'reveal-left');
+  addReveal('.stat-item', 'reveal', 80);
+  addReveal('.hero-card', 'reveal-scale', 90);
+  addReveal('.about-visual', 'reveal-left');
+  addReveal('.about-content', 'reveal-right');
+  addReveal('.vm-box', 'reveal', 110);
+  addReveal('.services-header', 'reveal');
+  addReveal('.service-card', 'reveal', 90);
+  addReveal('.partners h2', 'reveal');
+  addReveal('.partner-logo', 'reveal-scale', 70);
+  addReveal('.collab-inner .section-label, .collab-inner > .section-title, .collab-inner > .section-sub', 'reveal', 60);
+  addReveal('.collab-card', 'reveal-left');
+  addReveal('.collab-images', 'reveal-scale');
+  addReveal('.collab-info', 'reveal-right');
+  addReveal('.why-item', 'reveal-left', 90);
+  addReveal('.why-visual', 'reveal-right');
+  addReveal('.cta-inner', 'reveal');
+  addReveal('.contact-info', 'reveal-left');
+  addReveal('.contact-form', 'reveal-right');
+
+  document.querySelectorAll('.divider').forEach((el) => {
+    el.classList.add('reveal-line');
+    revealTargets.push(el);
+  });
+
+  // Number counter animation helper (supports replaying on re-entry)
+  const counterFrames = new WeakMap();
+  const animateCounter = (el, target, suffix = '', start = 0, duration = 1100) => {
+    if (el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+    const prevRaf = counterFrames.get(el);
+    if (prevRaf) cancelAnimationFrame(prevRaf);
+    const startTime = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(start + (target - start) * eased);
+      el.textContent = `${val}${suffix}`;
+      if (progress < 1) {
+        counterFrames.set(el, requestAnimationFrame(step));
+      }
+    };
+    counterFrames.set(el, requestAnimationFrame(step));
+  };
+
+  const counterRules = [
+    { selector: '.stat-num', match: '12+', target: 12, suffix: '+', start: 0 },
+    { selector: '.about-badge .num', match: '5+', target: 5, suffix: '+', start: 0 },
+    { selector: '.collab-since-num', match: '1995', target: 1995, suffix: '', start: 1950 }
+  ];
+
+  // Store original counter labels so they can replay cleanly
+  document.querySelectorAll('.stat-num, .about-badge .num, .collab-since-num').forEach((el) => {
+    const text = el.textContent.trim();
+    const matched = counterRules.find((r) => el.matches(r.selector) && text === r.match);
+    if (matched) el.dataset.counterTarget = text;
+  });
+
+  const triggerCounterIfMatched = (el) => {
+    const orig = el.dataset.counterTarget;
+    if (!orig) return;
+    const rule = counterRules.find((r) => el.matches(r.selector) && orig === r.match);
+    if (rule) animateCounter(el, rule.target, rule.suffix, rule.start);
+  };
+
+  const resetCounters = (root) => {
+    const nodes = root.dataset.counterTarget
+      ? [root]
+      : root.querySelectorAll('[data-counter-target]');
+    nodes.forEach((n) => {
+      const raf = counterFrames.get(n);
+      if (raf) cancelAnimationFrame(raf);
+      n.dataset.counted = '';
+      n.textContent = n.dataset.counterTarget;
+    });
+  };
+
+  const revealEl = (el) => {
+    el.classList.add('is-visible');
+    triggerCounterIfMatched(el);
+    el.querySelectorAll('[data-counter-target]').forEach(triggerCounterIfMatched);
+  };
+
+  const hideEl = (el) => {
+    el.classList.remove('is-visible');
+    resetCounters(el);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealEl(entry.target);
+        } else {
+          hideEl(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px' });
+
+    revealTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight * 0.98) {
+        revealEl(el);
+      }
+      observer.observe(el);
+    });
+
+    // Replay active slide text animation when scrolling back up to the slideshow
+    if (slideshowEl && slides.length) {
+      let slideshowWasOut = false;
+      const slideObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            slideshowWasOut = true;
+          } else if (slideshowWasOut) {
+            slideshowWasOut = false;
+            const active = slides[currentSlide];
+            if (active) {
+              active.classList.remove('active');
+              void active.offsetWidth;
+              active.classList.add('active');
+            }
+            restartProgress();
+          }
+        });
+      }, { threshold: 0.15 });
+      slideObserver.observe(slideshowEl);
+    }
+  } else {
+    revealTargets.forEach(revealEl);
+  }
+})();
 
 // ─── MOBILE HAMBURGER MENU SCRIPT ───────────────────
 const hamburger = document.getElementById('hamburger');
