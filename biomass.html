@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biomass Solutions — Techvera Solutions × Lehra Fuel Tech</title>
-<link rel="icon" type="image/jpeg" href="logo_transparent.png">
+<link rel="icon" type="image/png" href="assets/logo_transparent.png">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -33,7 +33,8 @@ body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(-
 .top-bar a:hover { color: var(--white); }
 
 /* ─── NAVBAR ─── */
-nav { background: var(--white); position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+nav { background: var(--white); position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 20px rgba(0,0,0,0.1); transition: box-shadow 0.3s ease; }
+nav.scrolled { box-shadow: 0 6px 28px rgba(13,31,60,0.16); }
 .nav-inner { max-width: 1240px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .logo-img { height: 54px; width: auto; display: block; object-fit: contain; }
@@ -211,6 +212,7 @@ nav { background: var(--white); position: sticky; top: 0; z-index: 999; box-shad
   padding: 18px 22px;
   text-align: center;
   box-shadow: 0 8px 30px rgba(245,184,0,0.35);
+  animation: floatBadge 4s ease-in-out infinite;
 }
 .bio-img-badge .num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--navy); line-height: 1; }
 .bio-img-badge .txt { font-size: 0.68rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 1px; }
@@ -380,6 +382,11 @@ nav { background: var(--white); position: sticky; top: 0; z-index: 999; box-shad
   position: relative;
   z-index: 2;
   box-shadow: 0 0 0 6px rgba(243,201,75,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.process-step:hover .process-step-num {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 10px rgba(243,201,75,0.25);
 }
 .process-step h4 {
   font-family: 'Rajdhani', sans-serif;
@@ -563,10 +570,10 @@ nav { background: var(--white); position: sticky; top: 0; z-index: 999; box-shad
 .biomass-cta h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.1; margin-bottom: 8px; }
 .biomass-cta p { color: rgba(13,31,60,0.7); font-size: 1rem; max-width: 480px; }
 .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-.btn-navy { background: var(--navy); color: var(--white); padding: 14px 32px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.2s; display: inline-block; }
-.btn-navy:hover { background: var(--navy-mid); }
-.btn-outline-navy { border: 2px solid var(--navy); color: var(--navy); padding: 14px 30px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.2s; display: inline-block; }
-.btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+.btn-navy { background: var(--navy); color: var(--white); padding: 14px 32px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease; display: inline-block; }
+.btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13,31,60,0.25); }
+.btn-outline-navy { border: 2px solid var(--navy); color: var(--navy); padding: 14px 30px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease; display: inline-block; }
+.btn-outline-navy:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
 
 /* ─── FOOTER ─── */
 footer { background: #07121f; color: rgba(255,255,255,0.6); padding: 60px 0 0; }
@@ -598,11 +605,34 @@ footer { background: #07121f; color: rgba(255,255,255,0.6); padding: 60px 0 0; }
 
 /* ─── ANIMATIONS ─── */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-.fade-up { opacity: 0; animation: fadeUp 0.6s ease forwards; }
-.fade-up:nth-child(1) { animation-delay: 0.05s; }
-.fade-up:nth-child(2) { animation-delay: 0.15s; }
-.fade-up:nth-child(3) { animation-delay: 0.25s; }
-.fade-up:nth-child(4) { animation-delay: 0.35s; }
+@keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.reveal, .reveal-left, .reveal-right, .reveal-scale {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal { transform: translateY(26px); }
+.reveal-left { transform: translateX(-30px); }
+.reveal-right { transform: translateX(30px); }
+.reveal-scale { transform: scale(0.94); }
+.reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible, .reveal-scale.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.divider.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+.divider.reveal-line.is-visible { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale, .divider.reveal-line {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .bio-img-badge, .whatsapp-pulse::after { animation: none !important; }
+}
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 1024px) {
@@ -1165,6 +1195,140 @@ footer { background: #07121f; color: rgba(255,255,255,0.6); padding: 60px 0 0; }
 </div>
 
 <script>
+// Navbar scroll shadow
+const navbar = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Scroll-reveal & counter animations
+(function initBiomassAnimations() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const revealTargets = [];
+  const addReveal = (selector, cls, staggerStep = 0) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      if (staggerStep > 0) {
+        el.style.setProperty('--reveal-delay', `${(idx % 6) * staggerStep}ms`);
+      }
+      el.classList.add(cls);
+      revealTargets.push(el);
+    });
+  };
+
+  addReveal('.page-hero-inner > *:not(.hero-stat-row)', 'reveal', 70);
+  addReveal('.hero-stat', 'reveal-scale', 80);
+  addReveal('.about-bio-text', 'reveal-left');
+  addReveal('.about-bio-visual', 'reveal-right');
+  addReveal('.bio-stat-box', 'reveal-scale', 80);
+  addReveal('.biomass-type-card', 'reveal', 70);
+  addReveal('.products-intro', 'reveal');
+  addReveal('.product-card', 'reveal', 80);
+  addReveal('.process-header', 'reveal');
+  addReveal('.process-step', 'reveal', 100);
+  addReveal('.process-detail-img', 'reveal-left');
+  addReveal('.process-detail-text', 'reveal-right');
+  addReveal('.app-intro-text', 'reveal-left');
+  addReveal('.app-intro-img', 'reveal-right');
+  addReveal('.app-category-card', 'reveal', 80);
+  addReveal('.raw-header', 'reveal');
+  addReveal('.raw-item', 'reveal-scale', 45);
+  addReveal('.biomass-cta-inner', 'reveal');
+
+  document.querySelectorAll('.divider').forEach((el) => {
+    el.classList.add('reveal-line');
+    revealTargets.push(el);
+  });
+
+  const counterFrames = new WeakMap();
+  const animateCounter = (el, target, suffix = '', start = 0, duration = 1100) => {
+    if (el.dataset.counted === 'true') return;
+    el.dataset.counted = 'true';
+    const prevRaf = counterFrames.get(el);
+    if (prevRaf) cancelAnimationFrame(prevRaf);
+    const startTime = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(start + (target - start) * eased);
+      el.textContent = `${val}${suffix}`;
+      if (progress < 1) {
+        counterFrames.set(el, requestAnimationFrame(step));
+      }
+    };
+    counterFrames.set(el, requestAnimationFrame(step));
+  };
+
+  const counterMap = {
+    '30+': [30, '+', 0],
+    '20+': [20, '+', 0],
+    '500+': [500, '+', 0],
+    '1995': [1995, '', 1950],
+    '500MT+': [500, 'MT+', 0],
+    '40%': [40, '%', 0],
+    '90%': [90, '%', 0]
+  };
+
+  document.querySelectorAll('.hero-stat-num, .bio-stat-box .num').forEach((el) => {
+    const text = el.textContent.trim();
+    if (counterMap[text]) el.dataset.counterTarget = text;
+  });
+
+  const checkCounters = (root) => {
+    const nodes = root.dataset.counterTarget
+      ? [root]
+      : root.querySelectorAll('[data-counter-target]');
+    nodes.forEach((n) => {
+      const cfg = counterMap[n.dataset.counterTarget];
+      if (cfg) animateCounter(n, cfg[0], cfg[1], cfg[2]);
+    });
+  };
+
+  const resetCounters = (root) => {
+    const nodes = root.dataset.counterTarget
+      ? [root]
+      : root.querySelectorAll('[data-counter-target]');
+    nodes.forEach((n) => {
+      const raf = counterFrames.get(n);
+      if (raf) cancelAnimationFrame(raf);
+      n.dataset.counted = '';
+      n.textContent = n.dataset.counterTarget;
+    });
+  };
+
+  const revealEl = (el) => {
+    el.classList.add('is-visible');
+    checkCounters(el);
+  };
+
+  const hideEl = (el) => {
+    el.classList.remove('is-visible');
+    resetCounters(el);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealEl(entry.target);
+        } else {
+          hideEl(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px' });
+
+    revealTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight * 0.98) {
+        revealEl(el);
+      }
+      observer.observe(el);
+    });
+  } else {
+    revealTargets.forEach(revealEl);
+  }
+})();
+
 // Hamburger menu
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('nav-links');
