@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Techvera Solutions - Where Technology Meets Trust</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" href="assets/logo_transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/Slideshow/Techverasoultion_datacenter.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -182,8 +186,8 @@ nav.scrolled {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 44px;
   align-items: center;
 }
 .hero-label {
@@ -247,22 +251,69 @@ nav.scrolled {
 .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); background: rgba(243,201,75,0.08); }
 .hero-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 .hero-card {
-  border: 1px solid rgba(245,184,0,0.2);
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(245,184,0,0.28);
   border-radius: 8px;
-  padding: 22px 18px;
+  padding: 18px 16px;
   transition: all 0.3s;
   background-size: cover;
+  background-repeat: no-repeat;
   background-position: center;
-  background-color: rgba(255,255,255,0.06); /* Fallback */
+  background-clip: padding-box;
+  background-color: var(--navy); /* Fallback */
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: rgba(13, 31, 60, 0.88);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.3s ease;
+}
+.hero-card:hover::before {
+  background: rgba(13, 31, 60, 0.8);
+}
+.hero-card > * {
+  position: relative;
+  z-index: 1;
 }
 .hero-card:hover {
   border-color: var(--gold);
   transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(243,201,75,0.35);
+}
+.hero-card::after {
+  content: '→';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.65;
+  z-index: 2;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.hero-card:hover::after {
+  opacity: 1;
+  transform: translateX(4px);
 }
 .hero-card-icon {
   width: 40px; height: 40px;
@@ -283,7 +334,7 @@ nav.scrolled {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
-.hero-card p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.hero-card p { font-size: 0.8rem; color: rgba(255,255,255,0.78); line-height: 1.5; margin-bottom: 0; }
 
 /* ─── STATS BAR ─── */
 .stats-bar {
@@ -475,11 +526,16 @@ nav.scrolled {
   overflow: hidden;
   transition: all 0.3s;
   position: relative;
+  scroll-margin-top: 96px;
 }
 .service-card:hover {
   box-shadow: 0 16px 44px rgba(13,31,60,0.14);
   transform: translateY(-6px);
   border-color: var(--gold);
+}
+.service-card.highlight-flash {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(243,201,75,0.65), 0 18px 46px rgba(13,31,60,0.2);
 }
 .service-card-top {
   background-color: var(--navy); /* Fallback */
@@ -1314,7 +1370,6 @@ footer {
 .collab-bg {
   position: absolute;
   inset: 0;
-  background-image: url('https://www.lehrafuel.com/assets/images/gallery/2.webp');
   background-size: cover;
   background-position: center;
   opacity: 0.06;
@@ -1571,6 +1626,43 @@ footer {
 }
 .collab-since-txt { font-size: 0.75rem; color: rgba(255,255,255,0.7); font-weight: 600; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.5px; }
 
+/* ─── CLIENTS ─── */
+.clients { background: var(--white); }
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 34px;
+}
+.client-card {
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px 22px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.client-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(13,31,60,0.1);
+  border-color: var(--gold);
+}
+.client-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.client-card span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gray);
+  margin-top: 4px;
+}
+
 /* ═══════════════════════════════════════════
    RESPONSIVE DESIGN (MOBILE & TABLET FIXES)
 ═══════════════════════════════════════════ */
@@ -1579,7 +1671,7 @@ footer {
   .hero-inner, .about-grid, .why-grid, .contact-grid {
     gap: 40px;
   }
-  .services-grid {
+  .hero-cards, .services-grid, .clients-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .collab-grid { gap: 24px; grid-template-columns: 1fr 200px 1fr; }
@@ -1674,7 +1766,7 @@ footer {
   .slide-content h2 { font-size: 2rem; }
   
   /* Full Stack Grids */
-  .hero-cards, .services-grid, .cert-grid, .form-row, .stats-inner { 
+  .hero-cards, .services-grid, .clients-grid, .cert-grid, .form-row, .stats-inner { 
     grid-template-columns: 1fr; 
   }
   
@@ -1719,11 +1811,11 @@ footer {
 
 <div class="top-bar">
   <div class="inner">
-    <span>📍 Head Office: A-178, Kalkaji, New Delhi - 110019</span>
+    <span>📍 Postal Office: A-178, Kalkaji, New Delhi - 110019</span>
     <div>
       <a href="tel:+917065200225">+91-7065200225</a>
       <a href="tel:+918595485952">+91-8595485952</a>
-      <a href="http://www.techverasolutions.com">www.techverasolutions.com</a>
+      <a href="https://www.techverasolutions.com" target="_blank" rel="noopener noreferrer">www.techverasolutions.com</a>
     </div>
   </div>
 </div>
@@ -1731,7 +1823,7 @@ footer {
 <nav>
   <div class="nav-inner">
     <a href="#" class="logo">
-      <img src="techvera.jpeg" alt="Techvera Solutions Logo" class="logo-img">
+      <img src="techvera.jpeg" alt="Techvera Solutions Logo" class="logo-img" decoding="async" fetchpriority="high">
     </a>
     
     <div class="hamburger" id="hamburger">
@@ -1743,10 +1835,10 @@ footer {
     <ul class="nav-links" id="nav-links">
       <li><a href="#about">About Us</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#products">Products</a></li>
-      <li><a href="#partners">Partners</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
       <li><a href="biomass.html">Biomass</a></li>
-      <li><a href="#collaboration">Collaboration</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#clients">Clients</a></li>
       <li><a href="#contact" class="nav-cta">Enquire Now</a></li>
     </ul>
   </div>
@@ -1755,18 +1847,29 @@ footer {
 <section class="slideshow" id="slideshow">
 
   <div class="slide active" id="slide-1">
-    <div class="slide-bg" style="background-image:url('assets/Slideshow/factory_2.webp'); background-color:#0d1f3c;"></div>
+    <div class="slide-bg" style="background-image:url('assets/Slideshow/Techverasoultion_datacenter.webp'); background-color:#0d1f3c;"></div>
     <div class="slide-overlay"></div>
     <div class="slide-content">
-      <div class="slide-tag">ISO 9001:2015 Certified</div>
-      <h2>Powering India's<br><span>Industrial Future</span></h2>
-      <p>End-to-end electrical panels, automation & control solutions — type-tested and trusted by industries across Pan India.</p>
-      <a href="#services" class="slide-btn">Explore Solutions →</a>
+      <div class="slide-tag">Techvera Data Center Solutions</div>
+      <h2>Data Center &amp;<br><span>Critical Infrastructure</span></h2>
+      <p>End-to-end data center engineering by Techvera Solutions — electrical power systems, IBMS automation, precision cooling, security &amp; 24/7 facility support globally.</p>
+      <a href="solutions.html" class="slide-btn">Explore Data Center Solutions →</a>
     </div>
   </div>
 
   <div class="slide" id="slide-2">
-    <div class="slide-bg" style="background-image:url('assets/Slideshow/Solar_rP_2.webp'); background-color:#163060;"></div>
+    <div class="slide-bg" data-bg-image="url('assets/Slideshow/Solar.webp')" style="background-color:#101e35;"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">Industrial Drives (VFDs)</div>
+      <h2>Authorised <span>Yaskawa</span><br>Business Partner</h2>
+      <p>Optimise motor performance, reduce energy consumption & lower lifecycle costs with premium VFD solutions.</p>
+      <a href="#contact" class="slide-btn">Talk to an Expert →</a>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-3">
+    <div class="slide-bg" data-bg-image="url('assets/Slideshow/Solar_rP_2.webp')" style="background-color:#163060;"></div>
     <div class="slide-overlay"></div>
     <div class="slide-content">
       <div class="slide-tag">Solar Energy Solutions</div>
@@ -1776,25 +1879,25 @@ footer {
     </div>
   </div>
 
-  <div class="slide" id="slide-3">
-    <div class="slide-bg" style="background-image:url('assets/Slideshow/Heavy2.webp'); background-color:#0d2540;"></div>
+  <div class="slide" id="slide-4">
+    <div class="slide-bg" data-bg-image="url('assets/Slideshow/factory_2.webp')" style="background-color:#0d1f3c;"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">ISO 9001:2015 Certified</div>
+      <h2>Powering India's<br><span>Industrial Future</span></h2>
+      <p>End-to-end electrical panels, automation & control solutions — type-tested and trusted by industries across Pan India.</p>
+      <a href="#services" class="slide-btn">Explore Solutions →</a>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-5">
+    <div class="slide-bg" data-bg-image="url('assets/Slideshow/Heavy2.webp')" style="background-color:#0d2540;"></div>
     <div class="slide-overlay"></div>
     <div class="slide-content">
       <div class="slide-tag">EOT & Garder Cranes</div>
       <h2>Heavy Lifting,<br><span>Precision Engineering</span></h2>
       <p>Double Girder cranes up to 150T, Goliath cranes up to 100T — ERP-monitored quality at every stage.</p>
       <a href="#services" class="slide-btn">View Crane Solutions →</a>
-    </div>
-  </div>
-
-  <div class="slide" id="slide-4">
-    <div class="slide-bg" style="background-image:url('assets/Slideshow/Solar.webp'); background-color:#101e35;"></div>
-    <div class="slide-overlay"></div>
-    <div class="slide-content">
-      <div class="slide-tag">Industrial Drives (VFDs)</div>
-      <h2>Authorised <span>Yaskawa</span><br>Business Partner</h2>
-      <p>Optimise motor performance, reduce energy consumption & lower lifecycle costs with premium VFD solutions.</p>
-      <a href="#contact" class="slide-btn">Talk to an Expert →</a>
     </div>
   </div>
 
@@ -1806,6 +1909,7 @@ footer {
     <button class="slide-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
     <button class="slide-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
     <button class="slide-dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+    <button class="slide-dot" onclick="goToSlide(4)" aria-label="Slide 5"></button>
   </div>
   <div class="slideshow-progress" id="slideshow-progress"></div>
 </section>
@@ -1818,41 +1922,55 @@ footer {
     <div>
       <div class="hero-label">ISO 9001:2015 Certified</div>
       <h1>Where <span>Technology</span><br>Meets Trust.</h1>
-      <p>End-to-end electrical, automation, crane, solar, and surveillance solutions across Pan India — delivered with precision, reliability, and customer focus.</p>
+      <p>End-to-end power systems, data center IT infrastructure, HVAC, LV integration, renewable energy, and industrial engineering — delivered globally with precision, reliability, and customer focus.</p>
       <div class="hero-btns">
         <a href="#services" class="btn-primary">Explore Solutions</a>
         <a href="#contact" class="btn-outline">Get a Quote</a>
       </div>
     </div>
     <div class="hero-cards">
-      <div class="hero-card" style="background-image: linear-gradient(rgba(13, 31, 60, 0.6), rgba(13, 31, 60, 0.85)), url('assets/Solutions/Electrical_Panels_&_Solutions.webp');">
+      <a href="#service-power" class="hero-card" style="background-image: url('assets/Solutions/Electrical_Panels_&_Solutions.webp');">
         <div class="hero-card-icon">
           <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
-        <h3>Electrical Panels</h3>
-        <p>LV switchgear, control gear & power factor solutions</p>
-      </div>
-      <div class="hero-card" style="background-image: linear-gradient(rgba(13, 31, 60, 0.6), rgba(13, 31, 60, 0.85)), url('assets/Solutions/EOT_&_Garder_Cranes.webp');">
-        <div class="hero-card-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-12a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
-        </div>
-        <h3>EOT Cranes</h3>
-        <p>Double girder, Golliath & specialized cranes up to 150T</p>
-      </div>
-      <div class="hero-card" style="background-image: linear-gradient(rgba(13, 31, 60, 0.6), rgba(13, 31, 60, 0.85)), url('assets/Solutions/Solar_Energy_Solutions.webp');">
-        <div class="hero-card-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </div>
-        <h3>Solar Solutions</h3>
-        <p>End-to-end solar consultancy & installation projects</p>
-      </div>
-      <div class="hero-card" style="background-image: linear-gradient(rgba(13, 31, 60, 0.6), rgba(13, 31, 60, 0.85)), url('assets/Solutions/Surveillance_Systems.webp');">
+        <h3>Power Systems</h3>
+        <p>Electrical panels, transformers, UPS &amp; DG sets</p>
+      </a>
+      <a href="#service-lv" class="hero-card" style="background-image: url('assets/Solutions/Surveillance_Systems.webp');">
         <div class="hero-card-icon">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 18.66l-1.41 1.41M20 12h2M2 12h2M19.07 19.07l-1.41-1.41M5.34 5.34L3.93 3.93M12 20v2M12 2v2"/></svg>
         </div>
-        <h3>Surveillance</h3>
-        <p>CCTV & security systems for industry & homes</p>
-      </div>
+        <h3>LV Integration</h3>
+        <p>IBMS, CCTV, ACS, FAS/FSS, VESDA &amp; WLD</p>
+      </a>
+      <a href="#service-hvac" class="hero-card" style="background-image: url('assets/Slideshow/factory_2.webp');">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+        </div>
+        <h3>HVAC Cooling</h3>
+        <p>Precision AC (PAC), VRV, comfort cooling, AHU &amp; ERV</p>
+      </a>
+      <a href="#service-it" class="hero-card" style="background-image: url('assets/Slideshow/Techverasoultion_datacenter.webp');">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1"/><rect x="2" y="14" width="20" height="7" rx="1"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>
+        </div>
+        <h3>IT Infrastructure</h3>
+        <p>Server &amp; network racks, iPDU, switches &amp; storage</p>
+      </a>
+      <a href="#service-renewable" class="hero-card" style="background-image: url('assets/Solutions/Solar_Energy_Solutions.webp');">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Renewable Energy</h3>
+        <p>Solar EPC, Govt. subsidy &amp; biomass solutions</p>
+      </a>
+      <a href="#service-drives" class="hero-card" style="background-image: url('assets/Solutions/EOT_&_Garder_Cranes.webp');">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-12a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+        </div>
+        <h3>Industrial &amp; AMC</h3>
+        <p>Yaskawa VFDs, EOT cranes up to 150T, spares &amp; AMC</p>
+      </a>
     </div>
   </div>
 </section>
@@ -1860,7 +1978,7 @@ footer {
 <div class="stats-bar">
   <div class="stats-inner">
     <div class="stat-item">
-      <div class="stat-num">Pan India</div>
+      <div class="stat-num">Global</div>
       <div class="stat-label">Operations</div>
     </div>
     <div class="stat-item">
@@ -1883,7 +2001,7 @@ footer {
     <div class="about-grid">
       <div class="about-visual">
         <div class="about-img-main">
-          <img src="assets/Slideshow/about_fact.webp" alt="Techvera Factory / Office" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+          <img src="assets/Slideshow/about_fact.webp" alt="Techvera Factory / Office" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
         </div>
         <div class="about-badge">
           <div class="num">5+</div>
@@ -1895,7 +2013,7 @@ footer {
         <h2 class="section-title">Reliable Solutions,<br><span>Trusted Partner</span></h2>
         <div class="divider"></div>
         <p>Techvera Solutions Private Limited derives its name from Latin roots that signify trust in technology. Built on a foundation of reliability and innovation, the company stands committed to delivering dependable technological solutions.</p>
-        <p>With the continuous evolution of industrial practices, Techvera expanded into industrial automation systems, and further broadened its portfolio to include cranes, solar solutions, and comprehensive industrial support services — all delivered across Pan India.</p>
+        <p>With the continuous evolution of industrial practices under the leadership of <strong style="color: var(--navy);">Directors Mr. GK Nagaraj and Laksha Bhardwaj</strong>, Techvera expanded into Renewable Energy, Electrical, Mechanical &amp; Plumbing Solutions, and comprehensive Industrial Support — all delivered across the world globally.</p>
         <div class="about-highlights">
           <div class="highlight-item">
             <div class="highlight-dot"></div>
@@ -1945,34 +2063,135 @@ footer {
         <h2 class="section-title">Our <span>Core Solutions</span></h2>
         <div class="divider"></div>
       </div>
-      <a href="#contact" class="btn-primary" style="white-space:nowrap">Request a Quote →</a>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <a href="solutions.html" class="btn-navy" style="white-space:nowrap">Data Center &amp; MEP Details →</a>
+        <a href="#contact" class="btn-primary" style="white-space:nowrap">Request a Quote →</a>
+      </div>
     </div>
     <div class="services-grid" id="products">
       
-      <div class="service-card">
+      <div class="service-card" id="service-power">
         <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Electrical_Panels_&_Solutions.webp');">
           <div class="service-num">01</div>
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
-          <h3>Electrical Panels & Solutions</h3>
+          <h3>Power Systems &amp; Electrical Panels</h3>
         </div>
         <div class="service-card-body">
-          <p>LV switchgear & controlgear assemblies conforming to IEC 61439-1, BS EN 61439-1 & IS 8623 — type tested by CPRI for temperature rise and short circuit strength.</p>
+          <p>HV/LV power reticulation, IEC 61439-1 &amp; CPRI type-tested electrical panels, BIS/BEE transformers, UPS &amp; battery banks, servo voltage stabilizers, and DG sets.</p>
           <div class="service-tags">
-            <span class="service-tag">Annunciator Panels</span>
-            <span class="service-tag">PLC & VFD Panels</span>
-            <span class="service-tag">Control Desk</span>
-            <span class="service-tag">DG Sync Panels</span>
-            <span class="service-tag">Power Factor</span>
-            <span class="service-tag">HT & LT Panels</span>
+            <span class="service-tag">PCC, AHU, HT &amp; LT Panels</span>
+            <span class="service-tag">BIS / OLTC Transformers</span>
+            <span class="service-tag">UPS &amp; Battery Banks</span>
+            <span class="service-tag">DG Sets &amp; Stabilizers</span>
+            <span class="service-tag">Capacitor &amp; PLC Panels</span>
           </div>
         </div>
       </div>
 
-      <div class="service-card">
-        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Industrial_Drives.webp');">
+      <div class="service-card" id="service-lv">
+        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Surveillance_Systems.webp');">
           <div class="service-num">02</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <h3>LV Integration &amp; Security</h3>
+        </div>
+        <div class="service-card-body">
+          <p>Centralized IBMS (SCADA, PLC, EMS, BACnet/Modbus), clean-agent gas suppression, VESDA &amp; water leak detection, IP CCTV, access control, and intrusion detection.</p>
+          <div class="service-tags">
+            <span class="service-tag">IBMS (SCADA / BACnet)</span>
+            <span class="service-tag">FM-200 / Novec 1230 / INERGEN</span>
+            <span class="service-tag">VESDA &amp; WLD</span>
+            <span class="service-tag">IP CCTV &amp; ACS</span>
+            <span class="service-tag">IDS / SIEM &amp; Rodent</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card" id="service-hvac">
+        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.45), rgba(13, 31, 60, 0.78)), url('assets/Slideshow/factory_2.webp');">
+          <div class="service-num">03</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          </div>
+          <h3>HVAC &amp; Precision Cooling</h3>
+        </div>
+        <div class="service-card-body">
+          <p>Critical environment air conditioning (PAC / CRAC), comfort cooling (CAC), VRV systems, and CFD-modeled airflow engineering for data centers and industrial plants.</p>
+          <div class="service-tags">
+            <span class="service-tag">Precision AC (PAC / CRAC)</span>
+            <span class="service-tag">VRV &amp; Comfort Cooling</span>
+            <span class="service-tag">AHU, CSU &amp; ERV</span>
+            <span class="service-tag">CFD Airflow Modeling</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card" id="service-it">
+        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.45), rgba(13, 31, 60, 0.78)), url('assets/Slideshow/Techverasoultion_datacenter.webp');">
+          <div class="service-num">04</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="1"/><rect x="2" y="14" width="20" height="7" rx="1"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>
+          </div>
+          <h3>IT Infrastructure &amp; Data Centers</h3>
+        </div>
+        <div class="service-card-body">
+          <p>Full lifecycle data center assessments, design, commissioning, raised flooring, structured cabling, server/network racks, iPDU, switches, storage &amp; terminal servers.</p>
+          <div class="service-tags">
+            <span class="service-tag">Data Center Assessments</span>
+            <span class="service-tag">Server &amp; Network Racks</span>
+            <span class="service-tag">iPDU &amp; Cabling</span>
+            <span class="service-tag">Network &amp; Storage</span>
+            <span class="service-tag">Terminal Servers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card" id="service-renewable">
+        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Solar_Energy_Solutions.webp');">
+          <div class="service-num">05</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <h3>Renewable Energy (Solar)</h3>
+        </div>
+        <div class="service-card-body">
+          <p>End-to-end solar services backed by government certifications. Authorised partner of Adani Solar &amp; Waaree. Reduce electricity bills by up to 90% with up to 40% govt subsidy.</p>
+          <div class="service-tags">
+            <span class="service-tag">Consultancy</span>
+            <span class="service-tag">Installation</span>
+            <span class="service-tag">Long-term Support</span>
+            <span class="service-tag">Adani Solar</span>
+            <span class="service-tag">Waaree</span>
+            <span class="service-tag">Vikram Solar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card" id="service-biomass">
+        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.45), rgba(13, 31, 60, 0.78)), url('https://www.lehrafuel.com/assets/images/gallery/1.webp'), url('assets/Slideshow/Solar.webp');">
+          <div class="service-num">06</div>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C7 7 5 11.5 5 15a7 7 0 0 0 14 0c0-3.5-2-8-7-13z"/></svg>
+          </div>
+          <h3>Biomass Renewable Energy</h3>
+        </div>
+        <div class="service-card-body">
+          <p>Complete biomass briquetting and pellet machinery in collaboration with Lehra Fuel Tech — converting agricultural &amp; forestry waste into clean, high-density industrial fuel.</p>
+          <div class="service-tags">
+            <span class="service-tag">Briquetting Press</span>
+            <span class="service-tag">Pellet Mill</span>
+            <span class="service-tag">Dryers &amp; Shredders</span>
+            <span class="service-tag">Plant Setup</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card" id="service-drives">
+        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Industrial_Drives.webp');">
+          <div class="service-num">07</div>
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M20 7h-7M14 5v14M4 5l6 7-6 7"/></svg>
           </div>
@@ -1989,82 +2208,40 @@ footer {
         </div>
       </div>
 
-      <div class="service-card">
-        <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Solar_Energy_Solutions.webp');">
-          <div class="service-num">03</div>
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          </div>
-          <h3>Solar Energy Solutions</h3>
-        </div>
-        <div class="service-card-body">
-          <p>End-to-end solar services backed by government certifications. Authorised partner of Adani Solar & Waaree. Reduce electricity bills by up to 90% with up to 40% govt subsidy.</p>
-          <div class="service-tags">
-            <span class="service-tag">Consultancy</span>
-            <span class="service-tag">Installation</span>
-            <span class="service-tag">Long-term Support</span>
-            <span class="service-tag">Adani Solar</span>
-            <span class="service-tag">Waaree</span>
-            <span class="service-tag">Vikarm Solar</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
+      <div class="service-card" id="service-cranes">
           <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/EOT_&_Garder_Cranes.webp');">
-          <div class="service-num">04</div>
+          <div class="service-num">08</div>
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
           </div>
-          <h3>EOT & Garder Cranes</h3>
+          <h3>EOT &amp; Girder Cranes</h3>
         </div>
         <div class="service-card-body">
-          <p>Experienced design, production and quality execution team. ERP-monitored project progress with stringent quality processes — incoming, in-process & load testing.</p>
+          <p>Experienced design, production and quality execution team. ERP-monitored project progress with stringent quality processes — incoming, in-process &amp; load testing.</p>
           <div class="service-tags">
             <span class="service-tag">Double Girder up to 150T</span>
-            <span class="service-tag">Golliath up to 100T</span>
+            <span class="service-tag">Goliath up to 100T</span>
             <span class="service-tag">Jib Crane up to 10T</span>
             <span class="service-tag">Electric Hoist up to 75T</span>
           </div>
         </div>
       </div>
 
-      <div class="service-card">
-          <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Surveillance_Systems.webp');">
-          <div class="service-num">05</div>
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
-          </div>
-          <h3>Surveillance Systems</h3>
-        </div>
-        <div class="service-card-body">
-          <p>Authorised partner for CP Plus, Hikvision & Prama. Serving homes, offices, factories, warehouses, government projects and educational institutions — B2B & B2C.</p>
-          <div class="service-tags">
-            <span class="service-tag">Techvera CCTV</span>
-            <span class="service-tag">CP Plus</span>
-            <span class="service-tag">Hikvision</span>
-            <span class="service-tag">Prama</span>
-            <span class="service-tag">Pan-Tilt Cameras</span>
-            <span class="service-tag">Full HD</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="service-card">
+      <div class="service-card" id="service-amc">
         <div class="service-card-top" style="background-image: linear-gradient(rgba(13, 31, 60, 0.4), rgba(13, 31, 60, 0.7)), url('assets/Solutions/Spares_Repair_AMC.webp');">
-          <div class="service-num">06</div>
+          <div class="service-num">09</div>
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
           </div>
-          <h3>Spares, Repair & AMC</h3>
+          <h3>Spares, O&amp;M Audits &amp; AMC</h3>
         </div>
         <div class="service-card-body">
-          <p>Complete industrial support with electrical & mechanical spares management. Annual maintenance contracts for factories, industries, data centres and plants across India.</p>
+          <p>24×7×365 managed data center O&amp;M, condition-based monitoring, power &amp; energy audits (PUE), thermography, harmonic/vibration analysis, FMEA, and spares management globally.</p>
           <div class="service-tags">
-            <span class="service-tag">AMC</span>
-            <span class="service-tag">Repairs & Installation</span>
-            <span class="service-tag">Diagnosis</span>
-            <span class="service-tag">Spares Management</span>
+            <span class="service-tag">24×7 Managed O&amp;M</span>
+            <span class="service-tag">Power &amp; Energy Audits</span>
+            <span class="service-tag">Thermography &amp; FMEA</span>
+            <span class="service-tag">Spares &amp; AMC</span>
           </div>
         </div>
       </div>
@@ -2078,42 +2255,42 @@ footer {
     <h2>Technology <span>Partners</span></h2>
     <div class="partners-logos">
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/Vikram.png" alt="Vikram Solar" class="partner-img">
+        <img src="assets/Partner_Logo/Vikram.png" alt="Vikram Solar" class="partner-img" loading="lazy" decoding="async">
         <span>Vikram Solar</span>
         <small>Partner</small>
       </div>
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/ABB.png" alt="ABB" class="partner-img">
+        <img src="assets/Partner_Logo/ABB.png" alt="ABB" class="partner-img" loading="lazy" decoding="async">
         <span>ABB</span>
         <small>Partner</small>
       </div>
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/L&T.png" alt="L&T" class="partner-img">
+        <img src="assets/Partner_Logo/L&T.png" alt="L&T" class="partner-img" loading="lazy" decoding="async">
         <span>L&T</span>
         <small>Partner</small>
       </div>
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/Schneider.png" alt="Schneider" class="partner-img">
+        <img src="assets/Partner_Logo/Schneider.png" alt="Schneider" class="partner-img" loading="lazy" decoding="async">
         <span>SCHNEIDER</span>
         <small>Electric</small>
       </div>
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/SIEMENS.png" alt="Siemens" class="partner-img">
+        <img src="assets/Partner_Logo/SIEMENS.png" alt="Siemens" class="partner-img" loading="lazy" decoding="async">
         <span>SIEMENS</span>
         <small>Partner</small>
       </div>
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/Yaskawa.png" alt="Yaskawa" class="partner-img">
+        <img src="assets/Partner_Logo/Yaskawa.png" alt="Yaskawa" class="partner-img" loading="lazy" decoding="async">
         <span>YASKAWA</span>
         <small>Auth. Business Partner</small>
       </div>
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/Adani.png" alt="Adani" class="partner-img">
+        <img src="assets/Partner_Logo/Adani.png" alt="Adani" class="partner-img" loading="lazy" decoding="async">
         <span>ADANI</span>
         <small>Solar Partner</small>
       </div>
       <div class="partner-logo">
-        <img src="assets/Partner_Logo/WAAREE.png" alt="Waaree" class="partner-img">
+        <img src="assets/Partner_Logo/WAAREE.png" alt="Waaree" class="partner-img" loading="lazy" decoding="async">
         <span>WAAREE</span>
         <small>Solar Partner</small>
       </div>
@@ -2123,7 +2300,7 @@ footer {
 
 <!-- ═══ COLLABORATION PARTNER SECTION ═══ -->
 <section class="collab" id="collaboration">
-  <div class="collab-bg"></div>
+  <div class="collab-bg" data-bg-image="url('https://www.lehrafuel.com/assets/images/gallery/2.webp')"></div>
   <div class="collab-inner">
     <div class="section-label">Strategic Collaboration</div>
     <h2 class="section-title">Our <span>Technology Partner</span></h2>
@@ -2136,7 +2313,7 @@ footer {
       <div class="collab-card">
         <div class="collab-card-header">
           <div class="collab-logo-wrap">
-            <img src="https://www.lehrafuel.com/assets/images/logo/logo-lehra.jpeg" alt="Lehra Fuel Tech Logo" onerror="this.style.display='none'">
+            <img src="https://www.lehrafuel.com/assets/images/logo/logo-lehra.jpeg" alt="Lehra Fuel Tech Logo" loading="lazy" decoding="async" onerror="this.style.display='none'">
           </div>
           <div class="collab-logo-text">
             Lehra Fuel Tech
@@ -2223,6 +2400,32 @@ footer {
   </div>
 </section>
 
+<!-- ═══ CLIENTS SECTION ═══ -->
+<section class="section clients" id="clients">
+  <div class="section-inner">
+    <div class="services-header" style="margin-bottom: 10px;">
+      <div>
+        <div class="section-label">Trusted By Industry Leaders</div>
+        <h2 class="section-title">Our <span>Clients</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Delivering mission-critical power, cooling, IBMS, security, and industrial engineering for leading enterprises, public-sector organisations, banks, and institutions.</p>
+      </div>
+      <a href="solutions.html" class="btn-navy" style="white-space:nowrap">View Full MEP &amp; DC Solutions →</a>
+    </div>
+    <div class="clients-grid">
+      <div class="client-card"><h4>Hero</h4><span>Automotive &amp; Manufacturing</span></div>
+      <div class="client-card"><h4>BP</h4><span>Energy &amp; Industrial</span></div>
+      <div class="client-card"><h4>BSNL</h4><span>Telecom Infrastructure</span></div>
+      <div class="client-card"><h4>Allahabad Bank</h4><span>Banking &amp; Financial</span></div>
+      <div class="client-card"><h4>MTS</h4><span>Telecom &amp; Data Services</span></div>
+      <div class="client-card"><h4>Ministry of Home Affairs</h4><span>Government &amp; Critical Facilities</span></div>
+      <div class="client-card"><h4>BHEL</h4><span>Heavy Electricals &amp; Power</span></div>
+      <div class="client-card"><h4>ISB</h4><span>Education &amp; Campus Infra</span></div>
+      <div class="client-card"><h4>Dr Lal Pathlabs</h4><span>Healthcare &amp; Diagnostics</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="section why">
   <div class="section-inner">
     <div class="why-grid">
@@ -2300,7 +2503,7 @@ footer {
     <div class="cta-actions">
       <a href="#contact" class="btn-navy">Get a Free Quote</a>
       <a href="tel:+917065200225" class="cta-phone">📞 +91-7065200225</a>
-      <a  href="https://wa.me/918796091225?text=Hello%20Techvera%20Solutions!%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="cta-phone"><img src="https://img.icons8.com/?size=25&id=964RahB4l606&format=png&color=000000" alt="">+91-7065200225</a>
+      <a  href="https://wa.me/918796091225?text=Hello%20Techvera%20Solutions!%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="cta-phone"><img src="https://img.icons8.com/?size=25&id=964RahB4l606&format=png&color=000000" alt="" loading="lazy" decoding="async">+91-7065200225</a>
     </div>
   </div>
 </section>
@@ -2350,7 +2553,7 @@ footer {
             </div>
             <div>
               <h4>Website</h4>
-              <a href="http://www.techverasolutions.com">www.techverasolutions.com</a>
+              <a href="https://www.techverasolutions.com" target="_blank" rel="noopener noreferrer">www.techverasolutions.com</a>
             </div>
           </div>
         </div>
@@ -2409,23 +2612,29 @@ footer {
       <label>Service Interested In</label>
       <select name="service" required>
         <option value="">Select a service</option>
-        <option value="Electrical Panels & Solutions">
-          Electrical Panels & Solutions
+        <option value="Power Systems & Electrical Panels">
+          Power Systems &amp; Electrical Panels
+        </option>
+        <option value="LV Integration & Security">
+          LV Integration &amp; Security (IBMS, CCTV, ACS, FAS/FSS, VESDA)
+        </option>
+        <option value="HVAC & Precision Cooling">
+          HVAC &amp; Precision Cooling (PAC, VRV, AHU)
+        </option>
+        <option value="IT Infrastructure (IT SV)">
+          IT Infrastructure (Racks, iPDU, Switches, Storage &amp; Terminal Servers)
+        </option>
+        <option value="Renewable Energy (Solar & Biomass)">
+          Renewable Energy (Solar &amp; Biomass)
         </option>
         <option value="Industrial Drives (VFDs)">
           Industrial Drives (VFDs)
         </option>
-        <option value="Solar Energy Solutions">
-          Solar Energy Solutions
-        </option>
-        <option value="EOT / Garder Cranes">
-          EOT / Garder Cranes
-        </option>
-        <option value="Surveillance Systems">
-          Surveillance Systems
+        <option value="EOT & Girder Cranes">
+          EOT &amp; Girder Cranes
         </option>
         <option value="Spares, Repair & AMC">
-          Spares, Repair & AMC
+          Spares, Repair &amp; AMC
         </option>
       </select>
     </div>
@@ -2462,7 +2671,7 @@ footer {
   <div class="footer-inner">
     <div class="footer-brand">
       <div class="logo">
-        <img src="assets/logo_white.jpeg" alt="Techvera Solutions Logo" class="logo-img logo-img-footer">
+        <img src="assets/logo_white.jpeg" alt="Techvera Solutions Logo" class="logo-img logo-img-footer" loading="lazy" decoding="async">
       </div>
       <p>"Where Technology Meets Trust." — Techvera Solutions Private Limited is a reliable service and solution provider across industries, serving Pan India with quality, efficiency, and customer satisfaction.</p>
       <div class="footer-social">
@@ -2474,13 +2683,13 @@ footer {
     <div class="footer-col">
       <h4>Our Services</h4>
       <ul>
-        <li><a href="#">Electrical Panels</a></li>
-        <li><a href="#">Power Factor Solutions</a></li>
-        <li><a href="#">Industrial Drives (VFD)</a></li>
-        <li><a href="#">EOT Cranes</a></li>
-        <li><a href="#">Solar Solutions</a></li>
-        <li><a href="#">Surveillance Systems</a></li>
-        <li><a href="#">AMC & Spares</a></li>
+        <li><a href="#services">Power Systems &amp; Panels</a></li>
+        <li><a href="#services">LV Integration &amp; IBMS</a></li>
+        <li><a href="#services">HVAC &amp; Precision Cooling</a></li>
+        <li><a href="#services">IT Infrastructure (IT SV)</a></li>
+        <li><a href="#services">Renewable Energy (Solar &amp; Biomass)</a></li>
+        <li><a href="#services">Industrial Drives &amp; Cranes</a></li>
+        <li><a href="#services">AMC &amp; Spares</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -2499,10 +2708,11 @@ footer {
       <h4>Quick Links</h4>
       <ul>
         <li><a href="#about">About Us</a></li>
-        <li><a href="#services">Solutions</a></li>
+        <li><a href="solutions.html">Data Center &amp; MEP Solutions</a></li>
+        <li><a href="biomass.html">Biomass Solutions</a></li>
         <li><a href="#partners">Partners</a></li>
+        <li><a href="#clients">Clients</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="#">Privacy Policy</a></li>
       </ul>
     </div>
   </div>
@@ -2588,14 +2798,45 @@ function restartProgress() {
   progressBar.style.animation = 'slideProgress 5s linear forwards';
 }
 
+function loadBgAttr(el) {
+  if (!el || !el.dataset.bgImage) return;
+  el.style.backgroundImage = el.dataset.bgImage;
+  delete el.dataset.bgImage;
+}
+
 function showSlide(index) {
   slides.forEach(s => s.classList.remove('active'));
   dots.forEach(d => d.classList.remove('active'));
   currentSlide = (index + slides.length) % slides.length;
+  loadBgAttr(slides[currentSlide].querySelector('.slide-bg'));
   slides[currentSlide].classList.add('active');
   dots[currentSlide].classList.add('active');
   restartProgress();
 }
+
+// Preload remaining slideshow backgrounds smoothly after initial page paint
+window.addEventListener('load', () => {
+  document.querySelectorAll('.slide-bg[data-bg-image]').forEach(loadBgAttr);
+});
+
+// Lazy-load below-the-fold CSS background images
+(function initLazyBackgrounds() {
+  const targets = document.querySelectorAll('.service-card-top[data-bg-image], .collab-bg[data-bg-image]');
+  if (!targets.length) return;
+  if ('IntersectionObserver' in window) {
+    const bgObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          loadBgAttr(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '400px 0px' });
+    targets.forEach((el) => bgObserver.observe(el));
+  } else {
+    targets.forEach(loadBgAttr);
+  }
+})();
 
 function changeSlide(dir) {
   showSlide(currentSlide + dir);
@@ -2672,6 +2913,7 @@ window.addEventListener('scroll', () => {
   addReveal('.collab-card', 'reveal-left');
   addReveal('.collab-images', 'reveal-scale');
   addReveal('.collab-info', 'reveal-right');
+  addReveal('.client-card', 'reveal-scale', 55);
   addReveal('.why-item', 'reveal-left', 90);
   addReveal('.why-visual', 'reveal-right');
   addReveal('.cta-inner', 'reveal');
@@ -2790,6 +3032,17 @@ window.addEventListener('scroll', () => {
     revealTargets.forEach(revealEl);
   }
 })();
+
+// ─── HERO CARD HIGHLIGHT ON CLICK ───────────────────
+document.querySelectorAll('.hero-card[href^="#"]').forEach(card => {
+  card.addEventListener('click', () => {
+    const target = document.querySelector(card.getAttribute('href'));
+    if (!target) return;
+    document.querySelectorAll('.service-card.highlight-flash').forEach(el => el.classList.remove('highlight-flash'));
+    target.classList.add('highlight-flash');
+    setTimeout(() => target.classList.remove('highlight-flash'), 1800);
+  });
+});
 
 // ─── MOBILE HAMBURGER MENU SCRIPT ───────────────────
 const hamburger = document.getElementById('hamburger');

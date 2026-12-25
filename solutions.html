@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Data Center &amp; Critical Infrastructure Solutions — Techvera Solutions</title>
+<link rel="icon" type="image/png" href="assets/logo_transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1f3c;
+  --navy-mid: #163060;
+  --gold: #f3c94b;
+  --gold-dark: #efbe39;
+  --gold-light: #ffd84d;
+  --white: #ffffff;
+  --off-white: #f8f7f2;
+  --gray: #6b7280;
+  --light-gray: #e8e8e8;
+  --text-dark: #111827;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; }
+
+/* ─── TOP BAR ─── */
+.top-bar { background: var(--navy); color: var(--white); font-size: 0.82rem; padding: 7px 0; border-bottom: 2px solid var(--gold); }
+.top-bar .inner { max-width: 1240px; margin: auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+.top-bar a { color: var(--gold); text-decoration: none; margin-left: 20px; }
+.top-bar a:hover { color: var(--white); }
+
+/* ─── NAVBAR ─── */
+nav { background: var(--white); position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 20px rgba(0,0,0,0.1); transition: box-shadow 0.3s ease; }
+nav.scrolled { box-shadow: 0 6px 28px rgba(13,31,60,0.16); }
+.nav-inner { max-width: 1240px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-img { height: 54px; width: auto; display: block; object-fit: contain; }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links li { position: relative; }
+.nav-links > li > a { display: block; padding: 24px 14px; font-family: 'Barlow', sans-serif; font-weight: 600; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy); text-decoration: none; transition: color 0.2s; white-space: nowrap; }
+.nav-links > li > a:hover, .nav-links > li > a.active { color: var(--gold-dark); }
+.nav-links > li > a::after { content: ''; display: block; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s; margin-top: 2px; }
+.nav-links > li > a:hover::after, .nav-links > li > a.active::after { transform: scaleX(1); }
+.nav-cta { background: var(--gold); color: var(--navy) !important; padding: 10px 20px !important; border-radius: 4px; font-weight: 700 !important; }
+.nav-cta:hover { background: var(--gold-dark) !important; }
+.nav-cta::after { display: none !important; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { width: 25px; height: 3px; background-color: var(--navy); border-radius: 2px; transition: all 0.3s ease; }
+
+/* ─── PAGE HERO ─── */
+.page-hero { position: relative; min-height: 480px; background: var(--navy); display: flex; align-items: center; overflow: hidden; }
+.page-hero-bg { position: absolute; inset: 0; background-image: url('assets/Slideshow/Techverasoultion_datacenter.webp'); background-size: cover; background-position: center; opacity: 0.28; }
+.page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,31,60,0.96) 40%, rgba(22,48,96,0.78) 100%); }
+.page-hero-pattern { position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, rgba(245,184,0,0.03) 0, rgba(245,184,0,0.03) 1px, transparent 0, transparent 50%); background-size: 30px 30px; }
+.page-hero-inner { max-width: 1240px; margin: auto; padding: 80px 24px; position: relative; z-index: 2; }
+.breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+.breadcrumb a, .breadcrumb span { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.45); text-decoration: none; }
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb .sep { color: rgba(255,255,255,0.25); }
+.breadcrumb .current { color: var(--gold); }
+.page-hero-label { display: inline-block; background: var(--gold); color: var(--navy); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 18px; }
+.page-hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; color: var(--white); line-height: 1.05; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 18px; }
+.page-hero h1 span { color: var(--gold); }
+.page-hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 1.7; max-width: 660px; margin-bottom: 32px; }
+.hero-stat-row { display: flex; gap: 32px; flex-wrap: wrap; }
+.hero-stat { border-left: 3px solid var(--gold); padding-left: 14px; }
+.hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--gold); line-height: 1; }
+.hero-stat-label { font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; }
+
+/* ─── SECTION COMMONS ─── */
+.section { padding: 90px 0; }
+.section-inner { max-width: 1240px; margin: auto; padding: 0 24px; }
+.section-label { display: inline-block; color: var(--gold-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+.section-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.1; margin-bottom: 16px; }
+.section-title span { color: var(--gold-dark); }
+.section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 680px; }
+.divider { width: 60px; height: 4px; background: var(--gold); margin: 14px 0 30px; }
+
+/* ─── CARDS & GRIDS ─── */
+.bg-off { background: var(--off-white); }
+.bg-navy { background: var(--navy); color: var(--white); }
+.bg-navy .section-title { color: var(--white); }
+.bg-navy .section-label { color: var(--gold); }
+.bg-navy .section-sub { color: rgba(255,255,255,0.68); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 32px; }
+
+.sol-card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 10px;
+  padding: 28px 24px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  border-top: 4px solid var(--gold);
+}
+.sol-card:hover { transform: translateY(-4px); box-shadow: 0 12px 34px rgba(13,31,60,0.1); border-color: var(--gold-dark); }
+.sol-card-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--gold-dark); line-height: 1; margin-bottom: 10px; }
+.sol-card h3 { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--navy); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+.sol-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin-bottom: 14px; }
+
+.spec-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.spec-list li { font-size: 0.85rem; color: var(--text-dark); line-height: 1.5; display: flex; align-items: flex-start; gap: 8px; }
+.spec-list li::before { content: '›'; color: var(--gold-dark); font-size: 1.1rem; font-weight: 700; line-height: 1.2; flex-shrink: 0; }
+
+.dark-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(243,201,75,0.22);
+  border-radius: 10px;
+  padding: 26px 22px;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.dark-card:hover { transform: translateY(-4px); border-color: var(--gold); background: rgba(255,255,255,0.1); }
+.dark-card h3 { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; }
+.dark-card p { font-size: 0.86rem; color: rgba(255,255,255,0.72); line-height: 1.65; margin-bottom: 12px; }
+.dark-card .spec-list li { color: rgba(255,255,255,0.82); }
+.dark-card .spec-list li::before { color: var(--gold); }
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag-pill {
+  background: rgba(243,201,75,0.12);
+  border: 1px solid rgba(243,201,75,0.35);
+  color: var(--navy);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.bg-navy .tag-pill { color: var(--gold); background: rgba(243,201,75,0.1); border-color: rgba(243,201,75,0.3); }
+
+/* ─── CLIENTS GRID ─── */
+.clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.client-box {
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px 22px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.client-box:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(13,31,60,0.1); }
+.client-box small { display: block; font-family: 'Barlow', sans-serif; font-size: 0.74rem; font-weight: 600; color: var(--gray); text-transform: none; letter-spacing: 0.2px; margin-top: 4px; }
+
+/* ─── CTA STRIP ─── */
+.cta-section { background: var(--gold); padding: 70px 0; position: relative; overflow: hidden; }
+.cta-inner { max-width: 1240px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; z-index: 1; }
+.cta-text h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; color: var(--navy); text-transform: uppercase; line-height: 1.1; margin-bottom: 8px; }
+.cta-text p { color: rgba(13,31,60,0.75); font-size: 1rem; max-width: 520px; }
+.cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.btn-navy { background: var(--navy); color: var(--white); padding: 14px 32px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase; transition: transform 0.25s ease, background 0.25s ease; display: inline-block; }
+.btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+/* ─── FOOTER ─── */
+footer { background: #07121f; color: rgba(255,255,255,0.6); padding: 60px 0 0; }
+.footer-inner { max-width: 1240px; margin: auto; padding: 0 24px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 50px; }
+.footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-top: 16px; margin-bottom: 20px; }
+.footer-col h4 { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; color: var(--white); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; display: flex; align-items: center; gap: 6px; }
+.footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 18px 24px; max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.footer-bottom a { color: var(--gold); text-decoration: none; }
+.logo-img-footer { height: 46px; }
+
+/* ─── WHATSAPP ─── */
+.whatsapp-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; }
+.whatsapp-btn { display: flex; align-items: center; gap: 10px; background: #25D366; color: #fff; padding: 13px 20px 13px 16px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.88rem; box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: all 0.3s; white-space: nowrap; }
+.whatsapp-btn:hover { background: #1ebe5b; transform: translateY(-2px); }
+.whatsapp-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+.whatsapp-pulse { position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: #ff3b30; border-radius: 50%; border: 2px solid #fff; }
+.whatsapp-pulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: rgba(255,59,48,0.4); animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0; } }
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal, .reveal-left, .reveal-right, .reveal-scale {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal { transform: translateY(26px); }
+.reveal-left { transform: translateX(-30px); }
+.reveal-right { transform: translateX(30px); }
+.reveal-scale { transform: scale(0.94); }
+.reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible, .reveal-scale.is-visible { opacity: 1; transform: none; }
+.divider.reveal-line { transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s; }
+.divider.reveal-line.is-visible { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale, .divider.reveal-line { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .whatsapp-pulse::after { animation: none !important; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .grid-3, .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .top-bar .inner { flex-direction: column; gap: 8px; text-align: center; }
+  .top-bar a { margin: 0 10px; }
+  .hamburger { display: flex; }
+  .nav-links { position: absolute; top: 72px; left: 0; width: 100%; background: var(--white); flex-direction: column; align-items: center; padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+  .nav-links.active { max-height: 460px; padding: 15px 0; }
+  .nav-links > li { width: 100%; text-align: center; }
+  .nav-links > li > a { padding: 12px; font-size: 1rem; }
+  .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .grid-2, .footer-inner { grid-template-columns: 1fr; }
+  .whatsapp-btn span { display: none; }
+  .whatsapp-btn { padding: 13px; border-radius: 50%; }
+}
+@media (max-width: 600px) {
+  .section { padding: 60px 0; }
+  .grid-3, .grid-4, .clients-grid { grid-template-columns: 1fr; }
+  .cta-inner { flex-direction: column; text-align: center; }
+  .cta-actions { justify-content: center; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="inner">
+    <span>📍 Postal Office: A-178, Kalkaji, New Delhi - 110019</span>
+    <div>
+      <a href="tel:+917065200225">+91-7065200225</a>
+      <a href="tel:+918595485952">+91-8595485952</a>
+      <a href="https://www.techverasolutions.com" target="_blank" rel="noopener noreferrer">www.techverasolutions.com</a>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="techvera.jpeg" alt="Techvera Solutions Logo" class="logo-img" decoding="async" fetchpriority="high">
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="solutions.html" class="active">Solutions</a></li>
+      <li><a href="biomass.html">Biomass</a></li>
+      <li><a href="index.html#partners">Partners</a></li>
+      <li><a href="index.html#clients">Clients</a></li>
+      <li><a href="index.html#contact" class="nav-cta">Enquire Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <span class="current">Data Center &amp; MEP Solutions</span>
+    </div>
+    <div class="page-hero-label">Techvera Solutions — Critical Infrastructure</div>
+    <h1>Data Center &amp; <span>MEP</span><br>Engineering Solutions</h1>
+    <p>End-to-end Mechanical, Electrical, Plumbing, Data Center, IBMS, Cooling, Fire Suppression, and 24×7×365 Managed Operations — engineered on time and within budget across the globe.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">24×7×365</div>
+        <div class="hero-stat-label">Critical O&amp;M Support</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">19+</div>
+        <div class="hero-stat-label">Data Center Subsystems</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">PUE</div>
+        <div class="hero-stat-label">Efficiency Focused</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">ISO</div>
+        <div class="hero-stat-label">9001:2015 Certified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. DATA CENTER ASSESSMENTS -->
+<section class="section bg-off" id="assessments">
+  <div class="section-inner">
+    <div class="section-label">Data Center Assessments</div>
+    <h2 class="section-title">Objective Assessments of Your <span>Assets &amp; Operations</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Data Centers are a significant investment extending well beyond initial capital costs. Techvera provides fast, comprehensive assessments across infrastructure, operations, and energy efficiency to maximize uptime and lifecycle value.</p>
+
+    <div class="grid-3">
+      <div class="sol-card">
+        <div class="sol-card-num">01</div>
+        <h3>Infrastructure Assessments</h3>
+        <p>Tier-classification site-level reviews of every subsystem required to sustain redundant data center operations during maintenance and critical events.</p>
+        <ul class="spec-list">
+          <li>Mechanical &amp; cooling systems</li>
+          <li>On-site power production &amp; fuel storage</li>
+          <li>UPS modules &amp; power transfer devices</li>
+          <li>Refrigeration &amp; heating systems</li>
+          <li>Component redundancy verification</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <div class="sol-card-num">02</div>
+        <h3>Operations Assessments</h3>
+        <p>Reducing unplanned downtime caused by human error through proven operational protocols, consistency, and industry best-practice governance.</p>
+        <ul class="spec-list">
+          <li>Operational protocol &amp; SOP review</li>
+          <li>Risk mitigation &amp; staff readiness</li>
+          <li>Change &amp; incident procedure audits</li>
+          <li>Transparency &amp; uptime governance</li>
+          <li>Best-practice operations alignment</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <div class="sol-card-num">03</div>
+        <h3>Efficiency Assessments</h3>
+        <p>Holistic evaluation of Power Usage Effectiveness (PUE), IT load provisioning, and facility utility mix to reduce operational waste and energy costs.</p>
+        <ul class="spec-list">
+          <li>Power Usage Effectiveness (PUE) audit</li>
+          <li>Hardware utilization &amp; IT asset lifecycle</li>
+          <li>Utility mix &amp; energy management</li>
+          <li>Airflow &amp; thermal containment review</li>
+          <li>Cost-to-capacity optimization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DATA CENTER DESIGN, CONSULTING & SUBSYSTEMS -->
+<section class="section" id="datacenter-design">
+  <div class="section-inner">
+    <div class="section-label">Design, Build &amp; Integration</div>
+    <h2 class="section-title">Data Center <span>Lifecycle Engineering</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Complete lifecycle services from planning, feasibility, and Computational Fluid Dynamics (CFD) modeling through construction, commissioning, upgrades, and ongoing facility support.</p>
+
+    <div class="grid-3">
+      <div class="sol-card">
+        <h3>Design &amp; Consulting</h3>
+        <ul class="spec-list">
+          <li>Data Center Planning &amp; Pre-Design</li>
+          <li>Power &amp; cooling system analysis</li>
+          <li>Feasibility consultancy &amp; cost estimation</li>
+          <li>Site, availability &amp; risk assessment</li>
+          <li>Computational Fluid Dynamic (CFD) modeling</li>
+          <li>Technology Master Format planning</li>
+          <li>Installation, commissioning &amp; build management</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <h3>Core MEP &amp; Facility Engineering</h3>
+        <ul class="spec-list">
+          <li>HVAC / Mechanical / Plumbing Engineering</li>
+          <li>Electrical Design &amp; Engineering</li>
+          <li>Fire Protection &amp; Alarm Engineering</li>
+          <li>Building Management Systems (BMS / BAS)</li>
+          <li>Telecommunications &amp; Audio/Visual Design</li>
+          <li>Security Systems &amp; Architecture</li>
+          <li>Building Condition &amp; Energy Assessment</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <h3>Integrated Support Infrastructure</h3>
+        <ul class="spec-list">
+          <li>UPS, Power Distribution &amp; Battery Systems</li>
+          <li>Diesel Generators &amp; ATS</li>
+          <li>CRAC / PAC, Cooling Distribution &amp; Heat Rejection</li>
+          <li>Raised Flooring &amp; Racks / Cabinets</li>
+          <li>Structured Cabling, Cable Management &amp; Consoles</li>
+          <li>FM-200 / Novec 1230 / Pre-Action Sprinklers</li>
+          <li>CCTV, Access Control, WLD &amp; Remote Access</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DATA CENTER O&M -->
+<section class="section bg-navy" id="operations-maintenance">
+  <div class="section-inner">
+    <div class="section-label">Operations &amp; Managed Maintenance</div>
+    <h2 class="section-title">24×7×365 Data Center <span>O&amp;M Support</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Outsourced ITIL-aligned operational management and preventive/corrective maintenance for uninterrupted mission-critical uptime.</p>
+
+    <div class="grid-2">
+      <div class="dark-card">
+        <h3>7 Core Data Center Operations Processes</h3>
+        <p>Holistic operational management aligned with data center code-of-conduct best practices:</p>
+        <ul class="spec-list">
+          <li><strong>Service Operation Practices:</strong> End-to-end lifecycle support and operational analysis</li>
+          <li><strong>Event Management:</strong> Real-time facility event tracking, logs, and triggers</li>
+          <li><strong>Incident Management:</strong> Rapid outage recovery and equipment loss response</li>
+          <li><strong>Problem Management:</strong> Root-cause analysis (RCA) and permanent fixes</li>
+          <li><strong>Request Fulfillment:</strong> Infrastructure moves, adds, and changes (MACs)</li>
+          <li><strong>Access Management:</strong> Physical and server/asset access governance</li>
+          <li><strong>Service Desk Function:</strong> Dedicated 24×7 support coordination</li>
+        </ul>
+      </div>
+      <div class="dark-card">
+        <h3>Managed Preventive &amp; Corrective Maintenance</h3>
+        <p>Comprehensive annual service plans backed by Techvera field technicians and specialist OEM affiliates:</p>
+        <ul class="spec-list">
+          <li>Annual preventive maintenance schedule planning</li>
+          <li>Coordination and tracking of all OEM &amp; field service visits</li>
+          <li>Scheduled physical site inspections &amp; condition checks</li>
+          <li>24×7 emergency breakdown and corrective response</li>
+          <li>Invoice &amp; vendor contract governance</li>
+          <li>Comprehensive service report audits</li>
+          <li>Detailed RCA preparation and resolution tracking</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DETAILED MEP, POWER, IBMS, FIRE & AUDIT SERVICES -->
+<section class="section bg-off" id="mep-services">
+  <div class="section-inner">
+    <div class="section-label">Detailed Engineering Scope</div>
+    <h2 class="section-title">Power, LV Integration, <span>HVAC &amp; Audits</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Complete equipment supply, installation, commissioning, and condition-based diagnostics across industrial plants, commercial buildings, and data centers.</p>
+
+    <div class="grid-2">
+      <div class="sol-card">
+        <h3>Electrical Panels, Power &amp; Transformers</h3>
+        <p>High-voltage reticulation, earth pit construction &amp; testing, relay testing, hazardous-area installations, UPS &amp; battery banks, and power quality metering.</p>
+        <div class="tag-cloud">
+          <span class="tag-pill">PCC Panel</span>
+          <span class="tag-pill">HT &amp; LT Panels</span>
+          <span class="tag-pill">AHU Panel</span>
+          <span class="tag-pill">PLC &amp; Desktop Panels</span>
+          <span class="tag-pill">Capacitor Panel</span>
+          <span class="tag-pill">BIS ISI / BEE Star Transformers</span>
+          <span class="tag-pill">OLTC &amp; 3/4/5 Winding Transformers</span>
+          <span class="tag-pill">Compact Unitized Sub Station</span>
+          <span class="tag-pill">Servo Voltage Stabilizer</span>
+          <span class="tag-pill">SMPS &amp; DC-DC Converters</span>
+        </div>
+      </div>
+
+      <div class="sol-card">
+        <h3>IBMS, Fire Suppression &amp; Security</h3>
+        <p>Centralized building automation converging HVAC, lighting, power, fire, and security into a single control point—paired with clean-agent protection and perimeter security.</p>
+        <div class="tag-cloud">
+          <span class="tag-pill">SCADA, PLC &amp; EMS</span>
+          <span class="tag-pill">Modbus / LonWorks / BACnet</span>
+          <span class="tag-pill">Data Gathering Panels (DGP)</span>
+          <span class="tag-pill">FM-200 / Novec 1230 / INERGEN</span>
+          <span class="tag-pill">VESDA Smoke Detection</span>
+          <span class="tag-pill">Water Leak Detection (WLD)</span>
+          <span class="tag-pill">Access Control (DAC / MAC / RBAC)</span>
+          <span class="tag-pill">IP CCTV &amp; Rodent Repellent</span>
+          <span class="tag-pill">IDS / NIDS / HIDS &amp; SIEM</span>
+        </div>
+      </div>
+
+      <div class="sol-card">
+        <h3>Condition-Based Monitoring &amp; Technical Audits</h3>
+        <p>Preventive diagnostic testing and energy efficiency studies to identify power losses, thermal hotspots, and mechanical risks before failures occur.</p>
+        <ul class="spec-list">
+          <li>Power Quality Audit &amp; Harmonic Analysis Study</li>
+          <li>Energy Audit &amp; Energy Efficiency Assessment</li>
+          <li>Infrared Thermography &amp; Thermal Assessment</li>
+          <li>Vibration Analysis &amp; Relay Testing</li>
+          <li>Air Quality &amp; Air Balance Monitoring</li>
+          <li>Equipment Risk Assessment &amp; FMEA</li>
+        </ul>
+      </div>
+
+      <div class="sol-card">
+        <h3>HVAC, Precision Cooling &amp; IT Hardware</h3>
+        <p>Engineered cooling plants and server-room infrastructure designed for tight thermal stability and reliable IT operations.</p>
+        <div class="tag-cloud">
+          <span class="tag-pill">Precision AC (PAC / CRAC)</span>
+          <span class="tag-pill">Comfort Air Conditioning (CAC)</span>
+          <span class="tag-pill">VRV Systems</span>
+          <span class="tag-pill">AHU, CSU &amp; ERV</span>
+          <span class="tag-pill">Server &amp; Network Racks</span>
+          <span class="tag-pill">Intelligent PDU (iPDU)</span>
+          <span class="tag-pill">Network Switches</span>
+          <span class="tag-pill">Storage &amp; Terminal Servers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CLIENTS -->
+<section class="section" id="clients">
+  <div class="section-inner">
+    <div class="section-label">Trusted By Leaders</div>
+    <h2 class="section-title">Clients <span>We Serve</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Delivering mission-critical power, cooling, IBMS, security, and industrial engineering for leading enterprises, banks, public-sector undertakings, and institutions.</p>
+
+    <div class="clients-grid">
+      <div class="client-box">Hero<small>Automotive &amp; Manufacturing</small></div>
+      <div class="client-box">BP<small>Energy &amp; Industrial</small></div>
+      <div class="client-box">BSNL<small>Telecom Infrastructure</small></div>
+      <div class="client-box">Allahabad Bank<small>Banking &amp; Financial</small></div>
+      <div class="client-box">MTS<small>Telecom &amp; Data Services</small></div>
+      <div class="client-box">Ministry of Home Affairs<small>Government &amp; Critical Facilities</small></div>
+      <div class="client-box">BHEL<small>Heavy Electricals &amp; Power</small></div>
+      <div class="client-box">ISB<small>Education &amp; Campus Infra</small></div>
+      <div class="client-box">Dr Lal Pathlabs<small>Healthcare &amp; Diagnostics</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>Planning a Data Center or MEP Project?</h2>
+      <p>Speak with Techvera Solutions for site assessment, engineering design, equipment supply, or 24×7 managed maintenance.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="index.html#contact" class="btn-navy">Request Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <img src="assets/logo_white.jpeg" alt="Techvera Solutions Logo" class="logo-img logo-img-footer" loading="lazy" decoding="async">
+      </div>
+      <p>"Where Technology Meets Trust." — Techvera Solutions Private Limited delivers global MEP, data center, renewable energy, and industrial automation engineering with precision and reliability.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Data Center &amp; MEP</h4>
+      <ul>
+        <li><a href="#assessments">Data Center Assessments</a></li>
+        <li><a href="#datacenter-design">Lifecycle Engineering</a></li>
+        <li><a href="#operations-maintenance">24×7 O&amp;M Support</a></li>
+        <li><a href="#mep-services">Power, IBMS &amp; Audits</a></li>
+        <li><a href="#clients">Our Clients</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Core Services</h4>
+      <ul>
+        <li><a href="index.html#service-power">Power Systems &amp; Panels</a></li>
+        <li><a href="index.html#service-lv">LV Integration &amp; IBMS</a></li>
+        <li><a href="index.html#service-hvac">HVAC &amp; Precision Cooling</a></li>
+        <li><a href="index.html#service-it">IT Infrastructure</a></li>
+        <li><a href="biomass.html">Biomass Solutions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#partners">Partners</a></li>
+        <li><a href="index.html#collaboration">Collaboration</a></li>
+        <li><a href="index.html#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Techvera Solutions Private Limited. All Rights Reserved.</p>
+    <p>Where <a href="index.html">Technology Meets Trust</a></p>
+  </div>
+</footer>
+
+<div class="whatsapp-float">
+  <div style="position:relative;display:inline-block;">
+    <div class="whatsapp-pulse"></div>
+    <a href="https://wa.me/918796091225?text=Hello%20Techvera%20Solutions!%20I%20would%20like%20to%20know%20more%20about%20Data%20Center%20%26%20MEP%20Solutions."
+       target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.44.638 4.73 1.755 6.718L2 30l7.494-1.717A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="#fff"/><path d="M16 4.4c-6.4 0-11.6 5.2-11.6 11.6 0 2.14.584 4.147 1.6 5.868L4.8 27.2l5.468-1.168A11.56 11.56 0 0 0 16 27.6c6.4 0 11.6-5.2 11.6-11.6S22.4 4.4 16 4.4zm5.732 16.532c-.24.668-1.4 1.268-1.932 1.332-.504.068-1.132.096-1.828-.116-.42-.132-.96-.308-1.648-.604-2.9-1.252-4.8-4.18-4.948-4.372-.148-.192-1.2-1.596-1.2-3.044s.764-2.16 1.032-2.456c.268-.296.584-.372.78-.372.196 0 .392.002.564.01.18.008.424-.068.664.508.248.588.84 2.04.916 2.188.076.148.124.32.024.516-.096.196-.144.316-.284.488-.14.172-.296.384-.42.516-.14.14-.284.292-.122.572.162.28.72 1.188 1.548 1.924 1.064.948 1.96 1.24 2.24 1.38.28.14.444.116.608-.07.164-.188.7-.816.884-1.096.184-.28.368-.232.62-.14.252.092 1.596.752 1.868.888.272.136.452.204.52.316.068.112.068.648-.172 1.312z" fill="#25D366"/></svg>
+      <span>Chat with Us</span>
+    </a>
+  </div>
+</div>
+
+<script>
+const navbar = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+(function initSolutionsAnimations() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const revealTargets = [];
+  const addReveal = (selector, cls, staggerStep = 0) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      if (staggerStep > 0) el.style.setProperty('--reveal-delay', `${(idx % 6) * staggerStep}ms`);
+      el.classList.add(cls);
+      revealTargets.push(el);
+    });
+  };
+  addReveal('.page-hero-inner > *:not(.hero-stat-row)', 'reveal', 70);
+  addReveal('.hero-stat', 'reveal-scale', 80);
+  addReveal('.sol-card, .dark-card', 'reveal', 80);
+  addReveal('.client-box', 'reveal-scale', 55);
+  addReveal('.cta-inner', 'reveal');
+  document.querySelectorAll('.divider').forEach((el) => {
+    el.classList.add('reveal-line');
+    revealTargets.push(el);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.05, rootMargin: '0px' });
+
+    revealTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight * 0.98) el.classList.add('is-visible');
+      observer.observe(el);
+    });
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+})();
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+document.querySelectorAll('.nav-links li a').forEach(item => {
+  item.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+</script>
+
+</body>
+</html>
